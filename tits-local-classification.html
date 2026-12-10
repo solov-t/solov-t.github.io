@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reductive groups over local fields — Tits' classification (§4.2–4.3)</title>
+<style>
+/* Old-school but calm: soft black on white, quiet grey labels, plenty of space. */
+:root{ --serif:"Times New Roman", Times, serif; --sans:"Times New Roman", Times, serif; --muted:#6a6a6a; }
+html{font-size:17px}
+body{background:#fff;color:#2a2a2a;font-family:"Times New Roman",Times,serif;line-height:1.55;margin:2em auto 5em;padding:0 1.5em;max-width:52em}
+a{color:#1a4f9c} a:visited{color:#5b3a8c}
+h1{font-size:1.6em;font-weight:normal;margin:.4em 0 .5em}
+h2{font-size:1.3em;font-weight:normal;margin:2.4em 0 .6em;padding-bottom:.2em;border-bottom:1px solid #e2e2e2}
+h3{font-size:1em;font-weight:normal;color:var(--muted);margin:0 0 .3em}
+hr{border:0;border-top:1px solid #e2e2e2;margin:1.5em 0}
+code,kbd{font-family:monospace}
+b{font-weight:600}
+.sub{margin:.3em 0}
+.srcline{font-size:.88em;color:var(--muted);margin:.7em 0}
+
+/* contents + search at the top */
+#q{font:inherit;font-size:.95em;padding:2px 6px;width:24em;max-width:100%;border:1px solid #ccc;border-radius:3px}
+.sbtitle{color:var(--muted);margin:1em 0 .2em}
+.navlist{list-style:none;margin:0;padding:0;line-height:1.8}
+.navlist li{display:inline}
+.navlist li:not(:last-child)::after{content:" · ";color:#bbb}
+.navlist li a{text-decoration:none}
+.navlist li a:hover{text-decoration:underline}
+.navlist li a .cd{font-size:.82em;color:#999;margin-left:.2em}
+.navlist li a .cd::before{content:"("} .navlist li a .cd::after{content:")"}
+
+/* one entry per section */
+.card{border-top:1px solid #e2e2e2;padding:1.8em 0 1.4em;margin:0}
+.card.hidden{display:none}
+.chead{margin-bottom:.9em}
+.nm{font-size:1.45em}
+.cond{color:var(--muted);margin-left:.5em}
+.badge{float:right;font-size:.82em;color:#999}
+.badge::before{content:"["} .badge::after{content:"]"}
+
+/* the facts: grey label column, value column */
+.kv > div{display:grid;grid-template-columns:15em minmax(0,1fr);column-gap:1.2em;margin:.2em 0}
+.kv .k{grid-column:1;color:var(--muted);font-size:.92em;padding-top:.08em}
+.kv .v{grid-column:2}
+.kv .fn{grid-column:2}
+.kv .k b,.kv .v b{font-weight:600}
+
+.diagrow{display:flex;flex-wrap:wrap;gap:1.5em 3.5em;margin:1.3em 0 .6em}
+.dbox .in{overflow-x:auto;padding-top:.3em}
+.dtext{max-width:60ch}
+.fn{font-size:.86em;color:#888;font-style:italic;margin-top:2px}
+
+/* interpretation notes */
+.blank{margin-top:1em}
+.blank .bh{color:var(--muted);font-size:.92em}
+.blank .bh .hint{font-style:italic;color:#999}
+.blank.empty .body::before{content:"(not written yet)";color:#aaa;font-style:italic}
+
+/* overview table: light horizontal rules only */
+table.ov{border-collapse:collapse;margin:.6em 0 1em;font-size:.95em}
+table.ov th{text-align:left;font-weight:normal;color:var(--muted);border-bottom:1px solid #bbb;padding:4px 12px 4px 0}
+table.ov td{border-bottom:1px solid #eee;padding:3px 12px 3px 0;vertical-align:top}
+table.ov td.c{color:var(--muted);font-size:.9em}
+table.ov a{text-decoration:none}
+table.ov tr:hover td{background:#fafafa}
+
+details.conv{margin:.8em 0}
+details.conv summary{cursor:pointer;color:#1a4f9c}
+details.conv .cb{margin-top:.4em}
+
+/* math-ish notation helpers */
+.pre{font-size:.66em;vertical-align:.62em;margin-right:.5px}
+/* stacked index: the flex column takes its baseline from the FIRST item (the
+   superscript), so vertical-align must be positive to lift it above the baseline;
+   the subscript then falls one line below it. */
+.ss{display:inline-flex;flex-direction:column;vertical-align:.46em;font-size:.64em;line-height:1.02;margin-left:.5px;text-align:left}
+.ss sup,.ss sub{font-size:1em;line-height:1.02;vertical-align:baseline;position:static;white-space:nowrap}
+svg{display:block}
+.legend{font-size:.86em;color:#888;margin-top:2px}
+@media (max-width:700px){ .kv > div{grid-template-columns:1fr} .kv .k,.kv .v,.kv .fn{grid-column:1} }
+@media print{ #contents{display:none} .card{break-inside:avoid;page-break-inside:avoid} }
+</style>
+<script>
+/* LaTeX in the interpretation notes.  Only elements of class "mj" are typeset,
+   so nothing else on the page can be mangled by a stray dollar sign. */
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { ignoreHtmlClass: '.*', processHtmlClass: 'mj' }
+};
+</script>
+</head>
+<body>
+
+<p><a href="index.html">&larr; Back to homepage</a></p>
+
+<header class="top">
+  <h1>Reductive groups over a local field — Tits' classification</h1>
+  <div class="sub">Every central isogeny class of absolutely quasi-simple group over a complete discretely valued field <i>K</i> with finite residue field, listed by name, with its affine root system, local index, relative local Dynkin diagram and Tits index.</div>
+  <div class="srcline">Data transcribed from J.&nbsp;Tits, <i>Reductive groups over local fields</i>, in <i>Automorphic Forms, Representations and L-functions</i> (Corvallis), Proc. Sympos. Pure Math. <b>33</b>&nbsp;I (1979), Tables 4.2–4.3, pp.&nbsp;60–66; conventions from §1.8, §1.11 and §4.1. Notation of the "Index" column is that of Tits, <i>Classification of algebraic semisimple groups</i> (Boulder, 1966) = ref.&nbsp;[22] there. Cross-reference: Kaletha–Prasad, <i>Bruhat–Tits Theory</i>, §1.3 (affine root systems) and ch.&nbsp;10.</div>
+</header>
+
+<hr>
+
+<div id="contents">
+  <p><b>Search:</b> <input id="q" type="search" placeholder="filter by name, index, root system…" autocomplete="off"></p>
+  <div class="sbtitle">Table 4.2 · residually split</div>
+  <ul class="navlist" id="nav42"></ul>
+  <div class="sbtitle">Table 4.3 · not residually split</div>
+  <ul class="navlist" id="nav43"></ul>
+</div>
+
+<main>
+  <details class="conv">
+    <summary>Conventions — how to read these diagrams (Tits §1.8, §1.11, §4.1)</summary>
+    <div class="cb">
+    <ul>
+      <li><b>Name</b> <span style="font-family:var(--serif)"><span class="pre">a</span>X<sub>ℓ</sub></span>: <i>X</i> is the type of the <b>absolute local Dynkin diagram</b> Δ<sub>1</sub> of <i>G</i> over the unramified closure <i>K</i><sub>1</sub>, ℓ is the relative rank over <i>K</i><sub>1</sub> (= #vertices of Δ<sub>1</sub> − 1), and <i>a</i> is the order of the group of automorphisms of Δ<sub>1</sub> induced by Gal(<i>K</i><sub>1</sub>/<i>K</i>). Residually split means <i>a</i> = 1 (superscript omitted). Primes distinguish types that would otherwise get the same name.</li>
+      <li><b>Vertices</b> are the simple affine roots <i>a<sub>i</sub></i> for a chamber. A vertex is marked with a <b>cross ×</b> when 2<i>a<sub>i</sub></i> is again an affine root (so the relative root system is non-reduced there).</li>
+      <li><b>Bonds:</b> none / single / double / triple / <b>fat</b> according as λ<sub>ij</sub> = 4(<i>a<sub>i</sub></i>,<i>a<sub>j</sub></i>)²/(<i>a<sub>i</sub></i>,<i>a<sub>i</sub></i>)(<i>a<sub>j</sub></i>,<i>a<sub>j</sub></i>) equals 0, 1, 2, 3, 4; in the fat case the vector parts are negative multiples of one another. Double, triple, and non-symmetric fat bonds carry an <b>arrow pointing toward the shorter root</b>. (Hence every edge at a crossed vertex is double or fat and points toward it.)</li>
+      <li><b>d(v)</b> = d(<i>a</i>) + d(2<i>a</i>) is printed above a vertex whenever it is ≠ 1. For a rank-one group the two vertices carry <i>d</i>, <i>d</i>′ and the Bruhat–Tits tree is the (<i>q</i><sup>d</sup>+1, <i>q</i><sup>d′</sup>+1)-biregular tree.</li>
+      <li><b>hs / s</b> below a vertex: hyperspecial (§1.10) / special but not hyperspecial (§1.9). Unmarked vertices are not special.</li>
+      <li><b>Local index:</b> the diagram Δ<sub>1</sub> together with the Gal(<i>K</i><sub>1</sub>/<i>K</i>)-action, which is determined by its orbits on the vertices. Tits draws the members of one orbit on a common vertical; here they are additionally <span style="background:#e4e4e4;padding:0 4px;border-radius:4px">shaded together</span>, which is an addition of this page, not of the source. Since the residue field is finite, <i>G</i> is residually quasi-split, so <i>all</i> vertices of Δ<sub>1</sub> are distinguished (except for the anisotropic type <span style="font-family:var(--serif)"><span class="pre">d</span>A<sub>d−1</sub></span>) and no circling of orbits is needed.</li>
+      <li><b>Dashed bond:</b> the schematic "…" of a chain of unspecified length, exactly as in Tits' tables. Vertices are drawn here as small circles where Tits draws short strokes.</li>
+      <li><b>Affine root system</b> ("échelonnage"): notation of Bruhat–Tits, <i>Groupes réductifs sur un corps local</i> I, 1.4.6 — except that <span style="font-family:var(--serif)">C-BC</span> here is their <span style="font-family:var(--serif)">C-BC<sub>III</sub></span>, per Tits' remark in §4.1. In the residually split case it coincides with the name and is not repeated.</li>
+    </ul>
+    </div>
+  </details>
+
+  <details class="conv">
+    <summary>Invariants — how many groups carry a given name (Tits §4.5)</summary>
+    <div class="cb">
+    <p>All the types listed in Tables 4.2 and 4.3 exist over <i>every</i> field <i>K</i> with finite residue field,
+    and <b>the name determines the central isogeny class uniquely — with three exceptions:</b></p>
+    <ul>
+      <li><span class="mono42"><span class="pre">d</span>A<sub>md−1</sub></span> with <i>d</i> ≥ 5: the classes correspond to the pairs
+      {<i>D</i>, <i>D</i><sup>op</sup>} of opposite central division <i>K</i>-algebras of dimension <i>d</i>², so there are
+      ½&#966;(<i>d</i>) of them (&#966; = Euler's function). For <i>d</i> ≤ 4 there is only one such pair, hence a single class.</li>
+      <li><span class="mono42">B-C<sub>n</sub></span>, <span class="mono42"><span class="pre">2</span>B-C<sub>n</sub></span>,
+      <span class="mono42">C-B<sub>n</sub></span>, <span class="mono42"><span class="pre">2</span>C-B<sub>n</sub></span>,
+      <span class="mono42">C-BC<sub>n</sub></span> and <span class="mono42">F<sub>4</sub><sup>I</sup></span>: the classes correspond to the
+      <b>ramified quadratic extensions of <i>K</i></b> — the field called <i>L</i> in §4.4. So a different <i>L</i> really is a
+      different group, even though the local index, the diagram Δ and the index are the same.</li>
+      <li><span class="mono42">G<sub>2</sub><sup>I</sup></span>: the classes correspond to the Galois extensions <i>L</i>/<i>K</i> that are
+      either cyclic of degree 3 or non-cyclic of degree 6.</li>
+    </ul>
+    <p style="color:var(--muted)">How many ramified quadratic extensions there are depends on <i>K</i>, not on the type: exactly
+    two when the residue characteristic is odd (alongside the single unramified one), 2<sup>[K:<b>Q</b><sub>2</sub>]+2</sup> − 2 in the
+    dyadic case, and infinitely many when char <i>K</i> = 2. — <i>this last paragraph is a remark of this page, not of §4.5.</i></p>
+    <p>§4.6 adds the converse convenience: apart from <span class="mono42"><span class="pre">d</span>A<sub>d−1</sub></span>, each type in
+    the two tables is already completely characterised by its local Dynkin diagram together with the integers <i>d</i>(<i>v</i>).</p>
+    </div>
+  </details>
+
+  <h2 id="overview">Overview</h2>
+  <div class="fn" style="margin:.2rem 0 .5rem">
+  <p>The columns <i>Split?</i> and <i>Splits over <i>K&#x306;</i>?</i>, and the fields on &pi;<sub>1</sub>, inner forms and <i>e</i>(<i>G</i>) in each entry below, are an addition of this page, not of Tits.</p>
+  <p><b>Split?</b> <b>split</b>, <b>quasi-split</b> (not split), or <b>not quasi-split</b>; read off from the index: <i>G</i> is quasi-split iff
+  every vertex of the index is distinguished, i.e. the anisotropic kernel is trivial.</p>
+  <p><b>Splits over <i>K&#x306;</i>?</b> Whether <i>G</i> splits over the maximal unramified extension <i>K&#x306;</i> (= <i>K</i><sub>1</sub> of Tits), equivalently over a finite
+  unramified extension. Over <i>K&#x306;</i> every <i>G</i> is quasi-split (Steinberg), so this holds iff the inertia group acts trivially on the absolute Dynkin
+  diagram, iff the quasi-split inner form <i>G</i>* splits over <i>K&#x306;</i>. The groups that do <b>not</b> are exactly B-C<sub>n</sub>, C-B<sub>n</sub>,
+  C-BC<sub>n</sub>, F<sub>4</sub><sup>I</sup>, G<sub>2</sub><sup>I</sup> and their non-quasi-split inner forms <sup>2</sup>B-C<sub>n</sub>, <sup>2</sup>C-B<sub>n</sub>.</p>
+  <p><b>&pi;<sub>1</sub>(<i>G</i><sub>ad</sub>)</b> = <i>X</i><sub>*</sub>(<i>T</i><sub>ad</sub>)/(coroot lattice), with the action of Gal(<i>K</i><sup>sep</sup>/<i>K</i>) =: &Gamma;
+  through the *-action on the Dynkin diagram (Frob = Frobenius, <i>I</i> = inertia). As a group it depends only on the absolute type; as a
+  &Gamma;-module only on the quasi-split inner form <i>G</i>*, since an inner twist does not change the *-action.</p>
+  <p><b>Inner forms = &pi;<sub>1</sub>(<i>G</i>*<sub>ad</sub>)<sub>&Gamma;</sub>.</b> By Kottwitz, <i>H</i><sup>1</sup>(<i>K</i>, <i>G</i>*<sub>ad</sub>) &cong;
+  &pi;<sub>1</sub>(<i>G</i>*<sub>ad</sub>)<sub>&Gamma;</sub> (coinvariants; finite here). Its elements classify the inner twists of <i>G</i>*; two of them give
+  isomorphic groups iff they differ by an automorphism of the based diagram commuting with &Gamma;. <b>Class of <i>G</i></b> is the element giving <i>G</i>,
+  0 iff <i>G</i> is quasi-split. With this, the non-quasi-split rows of Table 4.3 are exactly the non-zero classes up to these automorphisms.</p>
+  <p><b><i>e</i>(<i>G</i>)</b> = (&minus;1)<sup>rk<sub>K</sub><i>G</i>* &minus; rk<sub>K</sub><i>G</i></sup>, Kottwitz's sign.</p>
+  <p style="color:var(--muted)">References, quoted from memory: Kottwitz, <i>Stable trace formula: elliptic singular terms</i> (Math. Ann. 1986), Thm 1.2,
+  in the form <i>H</i><sup>1</sup>(<i>K</i>,<i>G</i>) &cong; &pi;<sub>1</sub>(<i>G</i>)<sub>&Gamma;,tors</sub>; Kottwitz, <i>Sign changes in harmonic analysis on
+  reductive groups</i> (Trans. AMS 1983). Ranks from the index column.</p>
+  </div>
+  <table class="ov"><thead><tr><th>Name</th><th>Cond.</th><th>Affine root system</th><th>Index [Boulder]</th><th>Split?</th><th>Splits over <i>K&#x306;</i>?</th></tr></thead><tbody id="ovbody"></tbody></table>
+
+  <h2 id="t42">Table 4.2 — residually split groups</h2>
+  <div id="cards42"></div>
+
+  <h2 id="t43">Table 4.3 — non-residually split groups</h2>
+  <div id="cards43"></div>
+
+</main>
+
+<!-- ======================================================================
+     YOUR NOTES — the interpretation of each type (Tits §4.4).
+     Write between the > and the < of each div below.   $LaTeX$ works.
+     ====================================================================== -->
+<div id="notes" hidden>
+
+  <!-- =================  TABLE 4.2  ================= -->
+
+  <!-- A_{n}   (n >= 2) -->
+  <div data-id="A_n">The special linear group $\mathrm{SL}_{n+1}$.</div>
+
+  <!-- A_{1} -->
+  <div data-id="A_1">The special linear group $\mathrm{SL}_{2}$.</div>
+
+  <!-- B_{n}   (n >= 3) -->
+  <div data-id="B_n">The special orthogonal group $\mathrm{SO}_{2n+1}$.</div>
+
+  <!-- B-C_{n}   (n >= 3) -->
+  <div data-id="B-C_n">The special unitary group $\mathrm{SU}(h)$ for $h$ the
+  unique split Hermitian form of rank $2n$ over a ramified quadratic extension $L$ of
+  $K$.</div>
+
+  <!-- C_{n}   (n >= 2) -->
+  <div data-id="C_n">The symplectic group $\mathrm{Sp}_n$ in $2n$ variables over $K$.</div>
+
+  <!-- C-B_{n}   (n >= 2) -->
+  <div data-id="C-B_n">The special orthogonal group $\mathrm{SO}(q)$ of a quadratic form $q$ in
+  $r=2n+2$ variables with Witt index $r'=n$, the centre $L$ of the even Clifford algebra
+  of $q$ being a ramified quadratic extension of $K$.</div>
+
+  <!-- C-BC_{n}   (n >= 2) -->
+  <div data-id="C-BC_n">The special unitary group $\mathrm{SU}(h)$ of the split Hermitian form $h$
+  in $r=2n+1$ variables over a ramified quadratic extension $L$ of $K$.</div>
+
+  <!-- C-BC_{1} -->
+  <div data-id="C-BC_1">The special unitary group $\mathrm{SU}(h)$ of the split Hermitian form $h$
+  in $r=3$ variables over a ramified quadratic extension $L$ of $K$ — the rank one member
+  of the family $C\text{-}BC_n$.</div>
+
+  <!-- D_{n}   (n >= 4) -->
+  <div data-id="D_n">The split special orthogonal group $\mathrm{SO}_{2n}$: $\mathrm{SO}(q)$ for $q$
+  in $r=2n$ variables of maximal Witt index $r'=n$, so that the centre $L$ of the even
+  Clifford algebra is $K\oplus K$. (Here $n\ge 4$; the case $r=6$ is treated instead as a
+  special unitary group in $4$ variables.)</div>
+
+  <!-- E_{6} -->
+  <div data-id="E_6">The split group of type $E_6$.</div>
+
+  <!-- E_{7} -->
+  <div data-id="E_7">The split group of type $E_7$.</div>
+
+  <!-- E_{8} -->
+  <div data-id="E_8">The split group of type $E_8$.</div>
+
+  <!-- F_{4} -->
+  <div data-id="F_4">The split group of type $F_4$.</div>
+
+  <!-- F_{4}^I -->
+  <div data-id="F_4^I">The quasi-split, non-split group of type $E_6$ whose quadratic splitting
+  field $L$ is <i>ramified</i> over $K$. (For $L/K$ unramified one gets $^2E_6$ instead.)</div>
+
+  <!-- G_{2} -->
+  <div data-id="G_2">The split group of type $G_2$.</div>
+
+  <!-- G_{2}^I -->
+  <div data-id="G_2^I">A quasi-split trialitarian group of type $D_4$ whose splitting field $L$ is
+  not unramified: either a ramified cyclic cubic extension, or a Galois extension of
+  degree $6$ with group $\mathfrak{S}_3$. (For $L/K$ unramified — necessarily cyclic of
+  degree $3$ — one gets $^3D_4$ instead.)</div>
+
+  <!-- =================  TABLE 4.3  ================= -->
+
+  <!-- ^dA_{md−1}   (m >= 3, d >= 2) -->
+  <div data-id="dA_md-1">The special linear group $\mathrm{SL}_m(D)$ of a central division
+  $K$-algebra $D$ of degree $d$ (so $\dim_K D=d^2$), with $m\ge 3$ and $d\ge 2$.</div>
+
+  <!-- ^dA_{2d−1}   (d >= 2) -->
+  <div data-id="dA_2d-1">The special linear group $\mathrm{SL}_2(D)$ of a central division
+  $K$-algebra $D$ of degree $d\ge 2$. The building is the $(q^d+1)$-regular tree.</div>
+
+  <!-- ^dA_{d−1}   (d >= 2) -->
+  <div data-id="dA_d-1">The special linear group $\mathrm{SL}_1(D)$ of a central division
+  $K$-algebra $D$ of degree $d\ge 2$: the anisotropic case, $\Delta=\varnothing$ and the
+  building is a point. Every anisotropic absolutely quasi-simple group over $K$ is of this
+  shape.</div>
+
+  <!-- ^2A′_{2m−1}   (m >= 2) -->
+  <div data-id="2A'_2m-1">The special unitary group $\mathrm{SU}(h)$ of the split Hermitian form $h$
+  in $r=2m$ variables over an <i>unramified</i> quadratic extension $L$ of $K$.</div>
+
+  <!-- ^2A″_{2m−1}   (m >= 3) -->
+  <div data-id="2A''_2m-1">The special unitary group $\mathrm{SU}(h)$ of a <i>non-split</i> Hermitian
+  form $h$ in $r=2m$ variables over an unramified quadratic extension $L$ of $K$. A
+  non-split $h$ has $r=2r'+2$, so the Witt index is $r'=m-1$ and the anisotropic kernel of
+  $h$ has rank $2$.</div>
+
+  <!-- ^2A″_{3} -->
+  <div data-id="2A''_3">The special unitary group $\mathrm{SU}(h)$ of a non-split Hermitian form $h$
+  in $r=4$ variables (Witt index $r'=1$) over an unramified quadratic extension $L$ of
+  $K$.</div>
+
+  <!-- ^2A′_{2m}   (m >= 2) -->
+  <div data-id="2A'_2m">The special unitary group $\mathrm{SU}(h)$ of the split Hermitian form $h$
+  in $r=2m+1$ variables over an <i>unramified</i> quadratic extension $L$ of $K$.</div>
+
+  <!-- ^2A′_{2} -->
+  <div data-id="2A'_2">The special unitary group $\mathrm{SU}(h)$ of the split Hermitian form $h$ in
+  $r=3$ variables over an unramified quadratic extension $L$ of $K$.</div>
+
+  <!-- ^2B_{n}   (n >= 3) -->
+  <div data-id="2B_n">The special orthogonal group $\mathrm{SO}(q)$ of a quadratic form $q$ in
+  $r=2n+1$ variables with Witt index $r'=n-1$, i.e. $r=2r'+3$: the anisotropic kernel of
+  $q$ is the $3$-dimensional one.</div>
+
+  <!-- ^2B-C_{n}   (n >= 3) -->
+  <div data-id="2B-C_n">The special unitary group $\mathrm{SU}(h)$ of a non-split Hermitian form $h$
+  in $r=2n$ variables (so Witt index $r'=n-1$) over a <i>ramified</i> quadratic extension
+  $L$ of $K$. Here $n\ge3$: for $r=4$ the group is more adequately described as an ordinary
+  $\mathrm{SO}$ in $6$ variables or a quaternionic $\mathrm{SO}$ in $3$ variables.</div>
+
+  <!-- ^2C_{2m−1}   (m >= 3) -->
+  <div data-id="2C_2m-1">The special unitary group of a quaternion Hermitian form in $r=2m-1$
+  variables, relative to the standard involution of the quaternion division algebra. Such a
+  form always has maximal Witt index, here $r'=m-1$.</div>
+
+  <!-- ^2C_{3} -->
+  <div data-id="2C_3">The special unitary group of a quaternion Hermitian form in $r=3$ variables
+  (standard involution); the Witt index is maximal, $r'=1$.</div>
+
+  <!-- ^2C_{2m}   (m >= 2) -->
+  <div data-id="2C_2m">The special unitary group of a quaternion Hermitian form in $r=2m$ variables,
+  relative to the standard involution; the Witt index is maximal, $r'=m$.</div>
+
+  <!-- ^2C_{2} -->
+  <div data-id="2C_2">The special unitary group of a quaternion Hermitian form in $r=2$ variables
+  (standard involution), of maximal Witt index $r'=1$.</div>
+
+  <!-- ^2C-B_{2m−1}   (m >= 3) -->
+  <div data-id="2C-B_2m-1">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form $q$ in $r=2m$ variables with Witt index $r'=m-1$ (so $r=2r'+2$),
+  where $\sigma$ is an involution of the quaternion algebra with $3$-dimensional space of
+  symmetric elements, and the centre $L$ of $\mathrm{Cl}(q)$ is a <i>ramified</i> quadratic
+  extension of $K$. In characteristic $\ne 2$ this is also the special unitary group of an
+  antihermitian form for the standard involution.</div>
+
+  <!-- ^2C-B_{3} -->
+  <div data-id="2C-B_3">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form in $r=4$ variables with Witt index $r'=1$, the centre $L$ of
+  $\mathrm{Cl}(q)$ being a ramified quadratic extension of $K$.</div>
+
+  <!-- ^2C-B_{2m}   (m >= 2) -->
+  <div data-id="2C-B_2m">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form $q$ in $r=2m+1$ variables with Witt index $r'=m$ (so $r=2r'+1$),
+  the centre $L$ of $\mathrm{Cl}(q)$ being a <i>ramified</i> quadratic extension of $K$.</div>
+
+  <!-- ^2C-B_{2} -->
+  <div data-id="2C-B_2">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form in $r=3$ variables with Witt index $r'=1$, the centre $L$ of
+  $\mathrm{Cl}(q)$ being a ramified quadratic extension of $K$.</div>
+
+  <!-- ^2D_{n}   (n >= 4) -->
+  <div data-id="2D_n">The special orthogonal group $\mathrm{SO}(q)$ of a quadratic form $q$ in
+  $r=2n$ variables with Witt index $r'=n-1$ (so $r=2r'+2$), the centre $L$ of the even
+  Clifford algebra being an <i>unramified</i> quadratic extension of $K$.</div>
+
+  <!-- ^2D′_{n}   (n >= 4) -->
+  <div data-id="2D'_n">The special orthogonal group $\mathrm{SO}(q)$ of a quadratic form $q$ in
+  $r=2n$ variables with Witt index $r'=n-2$, i.e. $r=2r'+4$: the anisotropic kernel of $q$
+  is the $4$-dimensional one (the norm form of the quaternion division algebra), whence
+  $L\cong K\oplus K$ and the group is an inner form.</div>
+
+  <!-- ^2D″_{2m}   (m >= 3) -->
+  <div data-id="2D''_2m">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form $q$ in $r=2m$ variables of maximal Witt index $r'=m$, so that
+  $L\cong K\oplus K$. Here $m\ge3$: the case $r=2r'=4$ is more adequately described, through
+  triality, by an ordinary $\mathrm{SO}$ in $8$ variables with Witt index $2$.</div>
+
+  <!-- ^2D″_{2m+1}   (m >= 3) -->
+  <div data-id="2D''_2m+1">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form $q$ in $r=2m+1$ variables with Witt index $r'=m$ (so $r=2r'+1$),
+  the centre $L$ of $\mathrm{Cl}(q)$ being an <i>unramified</i> quadratic extension of
+  $K$.</div>
+
+  <!-- ^2D″_{5} -->
+  <div data-id="2D''_5">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form in $r=5$ variables with Witt index $r'=2$, the centre $L$ of
+  $\mathrm{Cl}(q)$ being an unramified quadratic extension of $K$.</div>
+
+  <!-- ^3D_{4} -->
+  <div data-id="3D_4">A quasi-split trialitarian group of type $D_4$ whose splitting field $L$ is an
+  <i>unramified</i> cyclic extension of degree $3$.</div>
+
+  <!-- ^4D_{2m}   (m >= 3) -->
+  <div data-id="4D_2m">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form $q$ in $r=2m$ variables with Witt index $r'=m-1$ (so $r=2r'+2$),
+  the centre $L$ of $\mathrm{Cl}(q)$ being an <i>unramified</i> quadratic extension of
+  $K$.</div>
+
+  <!-- ^4D_{4} -->
+  <div data-id="4D_4">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form in $r=4$ variables with Witt index $r'=1$, the centre $L$ of
+  $\mathrm{Cl}(q)$ being an unramified quadratic extension of $K$.</div>
+
+  <!-- ^4D_{2m+1}   (m >= 3) -->
+  <div data-id="4D_2m+1">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form $q$ in $r=2m+1$ variables with Witt index $r'=m-1$, i.e.
+  $r=2r'+3$ — the largest possible excess, for which $L\cong K\oplus K$.</div>
+
+  <!-- ^4D_{5} -->
+  <div data-id="4D_5">The special orthogonal group $\mathrm{SO}(q)$ of a quaternionic
+  $\sigma$-quadratic form in $r=5$ variables with Witt index $r'=1$ (so $r=2r'+3$ and
+  $L\cong K\oplus K$).</div>
+
+  <!-- ^2E_{6} -->
+  <div data-id="2E_6">The quasi-split, non-split group of type $E_6$ whose quadratic splitting field
+  $L$ is <i>unramified</i> over $K$.</div>
+
+  <!-- ^3E_{6} -->
+  <div data-id="3E_6">The non-quasi-split form of $E_6$, constructed by means of a central division
+  algebra of dimension $9$ over $K$.</div>
+
+  <!-- ^2E_{7} -->
+  <div data-id="2E_7">The non-quasi-split form of $E_7$, constructed by means of a central division
+  algebra of dimension $4$ over $K$, i.e. a quaternion division algebra.</div>
+</div>
+
+<script>
+/* ============================================================================
+   1. Notation helpers
+   ==========================================================================*/
+const PRE = p => p ? `<span class="pre">${p}</span>` : '';
+const SS  = (sup,sub) => `<span class="ss"><sup>${sup||'&nbsp;'}</sup><sub>${sub||'&nbsp;'}</sub></span>`;
+// Name:  ᵃX′_ℓ
+const NM  = (a,X,sub) => PRE(a) + X + (sub ? `<sub>${sub}</sub>` : '');
+// Affine root system: X^sup_sub
+const AR  = (X,sup,sub) => X + (sup ? SS(sup,sub) : (sub ? `<sub>${sub}</sub>` : ''));
+// Index (Boulder):  ᵃX^t_{n,r}
+const IX  = (a,X,sup,sub) => PRE(a) + X + SS(sup,sub);
+
+/* ============================================================================
+   2. Diagram engine
+   --------------------------------------------------------------------------
+   spec = { nodes:[{id,x,y,l,m,cross,lo,mo}], edges:[{a,b,k,ar,dash,arc}], orbits:[[id,…]] }
+     k  : 1 single, 2 double, 3 triple, 4 fat
+     ar : +1 arrowhead at b, -1 arrowhead at a, 0 none
+     arc: signed bulge (in grid units) -> curved bond
+   ==========================================================================*/
+const UX=34, UY=32, RAD=3.7;
+
+function svgDiag(spec){
+  const ns = spec.nodes.map(n=>({...n})), es = spec.edges||[], orbits = spec.orbits||[];
+  const by = {}; ns.forEach(n=>{n.px=n.x*UX; n.py=n.y*UY; by[n.id]=n;});
+  const nbr = {}; ns.forEach(n=>nbr[n.id]=[]);
+  es.forEach(e=>{ if(by[e.a]&&by[e.b]){ nbr[e.a].push(e.b); nbr[e.b].push(e.a);} });
+
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  ns.forEach(n=>{x0=Math.min(x0,n.px);x1=Math.max(x1,n.px);y0=Math.min(y0,n.py);y1=Math.max(y1,n.py);});
+  const hasCross = ns.some(n=>n.cross);
+  const padL = 16 + (hasCross?16:0) + (spec.arcLeft?18:0), padR = 26 + (spec.arcRight?18:0), padT=20, padB=24;
+  const W = (x1-x0)+padL+padR, H = (y1-y0)+padT+padB;
+  const X = n => n.px - x0 + padL, Y = n => n.py - y0 + padT;
+
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="${Math.round(W*1.35)}" height="${Math.round(H*1.35)}" role="img" aria-label="diagram">`;
+  out += `<g fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round">`;
+
+  // orbit shading (behind everything)
+  let shade='';
+  orbits.forEach(o=>{
+    const pts = o.map(id=>by[id]).filter(Boolean); if(pts.length<2) return;
+    const xs=pts.map(X), ys=pts.map(Y);
+    const mx=Math.min(...xs)-9, Mx=Math.max(...xs)+9, my=Math.min(...ys)-9, My=Math.max(...ys)+9;
+    shade += `<rect x="${mx}" y="${my}" width="${Mx-mx}" height="${My-my}" rx="8" fill="#e4e4e4" stroke="none"/>`;
+  });
+  out += `</g>` + shade + `<g fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round">`;
+
+  let heads='';
+  es.forEach(e=>{
+    const A=by[e.a], B=by[e.b]; if(!A||!B) return;
+    const ax=X(A), ay=Y(A), bx=X(B), by_=Y(B);
+    const dx=bx-ax, dy=by_-ay, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, nx=-uy, ny=ux;
+    const t=RAD+1.6;                                  // trim at the vertices
+    const sx=ax+ux*t, sy=ay+uy*t, ex=bx-ux*t, ey=by_-uy*t;
+    if(e.arc!==undefined){
+      const c=e.arc*UX;
+      out += `<path d="M ${sx} ${sy} C ${sx+nx*c} ${sy+ny*c}, ${ex+nx*c} ${ey+ny*c}, ${ex} ${ey}"/>`;
+      return;
+    }
+    const k=e.k||1, dash = e.dash ? ' stroke-dasharray="5.5 4.5"' : '';
+    const line=(o,w)=>`<line x1="${sx+nx*o}" y1="${sy+ny*o}" x2="${ex+nx*o}" y2="${ey+ny*o}"${w?` stroke-width="${w}"`:''}${dash}/>`;
+    if(k===1) out+=line(0);
+    else if(k===2){ out+=line(2.8); out+=line(-2.8); }
+    else if(k===3){ out+=line(3.7); out+=line(0); out+=line(-3.7); }
+    else out+=line(0,6.6);
+    if(e.ar){
+      const s=e.ar, mx=(sx+ex)/2, my=(sy+ey)/2, len=(k===4?11:8.8), hw=(k===4?6.4:4.9);
+      const tipx=mx+s*ux*len/2, tipy=my+s*uy*len/2, bx2=mx-s*ux*len/2, by2=my-s*uy*len/2;
+      heads += `<path d="M ${tipx} ${tipy} L ${bx2+nx*hw} ${by2+ny*hw} L ${bx2-nx*hw} ${by2-ny*hw} Z" fill="#333" stroke="none"/>`;
+    }
+  });
+  out += heads;
+
+  // vertices + decorations
+  ns.forEach(n=>{
+    const x=X(n), y=Y(n);
+    out += `<circle cx="${x}" cy="${y}" r="${RAD}" fill="#fff" stroke="#333" stroke-width="1.6"/>`;
+    if(n.cross){
+      let vx=0,vy=0; (nbr[n.id]||[]).forEach(id=>{const m=by[id]; const dx=X(m)-x, dy=Y(m)-y, L=Math.hypot(dx,dy)||1; vx+=dx/L; vy+=dy/L;});
+      const L=Math.hypot(vx,vy)||1; vx=-vx/L; vy=-vy/L;
+      if(!nbr[n.id] || nbr[n.id].length===0){vx=-1;vy=0;}
+      const cx=x+vx*12.5, cy=y+vy*12.5, r=4.4;
+      out += `<g stroke="#333" stroke-width="1.7"><line x1="${cx-r}" y1="${cy-r}" x2="${cx+r}" y2="${cy+r}"/><line x1="${cx-r}" y1="${cy+r}" x2="${cx+r}" y2="${cy-r}"/></g>`;
+    }
+    if(n.l){ const o=n.lo||[0,-11];
+      out += `<text x="${x+o[0]}" y="${y+o[1]}" font-family="Georgia,serif" font-size="12.5" fill="#333" text-anchor="${o[0]>4?'start':(o[0]<-4?'end':'middle')}" stroke="none">${n.l}</text>`; }
+    if(n.m){ const o=n.mo||[0,16];
+      out += `<text x="${x+o[0]}" y="${y+o[1]}" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#333" text-anchor="${o[0]>4?'start':(o[0]<-4?'end':'middle')}" stroke="none">${n.m}</text>`; }
+  });
+  out += `</g></svg>`;
+  return out;
+}
+
+/* ---- cyclic diagrams (the A-type absolute local indices) ----------------
+   n vertices on a circle; Frobenius rotates by m steps, so the orbits are the
+   residue classes mod m — printed next to the vertices.                     */
+function ringDiag(n, m, opt){
+  opt = opt || {};
+  const R = opt.R || 50, pad = 30, cx = R+pad, cy = R+22, W = 2*(R+pad), H = 2*(R+22);
+  const ang = i => (-90 + i*360/n) * Math.PI/180;
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="${Math.round(W*1.35)}" height="${Math.round(H*1.35)}" role="img">`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#333" stroke-width="1.5"/>`;
+  // rotation arrow, inside the ring
+  const r2 = R-19, a1 = ang(0)+0.55, a2 = a1 + 1.9;
+  const x1 = cx+r2*Math.cos(a1), y1 = cy+r2*Math.sin(a1);
+  const x2 = cx+r2*Math.cos(a2), y2 = cy+r2*Math.sin(a2);
+  g += `<path d="M ${x1} ${y1} A ${r2} ${r2} 0 0 1 ${x2} ${y2}" fill="none" stroke="#777" stroke-width="1.3"/>`;
+  const tx = -Math.sin(a2), ty = Math.cos(a2), hl = 7.5, hw = 4.2;
+  g += `<path d="M ${x2+tx*hl} ${y2+ty*hl} L ${x2-tx*hl/2+ -ty*hw} ${y2-ty*hl/2+tx*hw} L ${x2-tx*hl/2+ty*hw} ${y2-ty*hl/2-tx*hw} Z" fill="#777"/>`;
+  for(let i=0;i<n;i++){
+    const a = ang(i), x = cx+R*Math.cos(a), y = cy+R*Math.sin(a);
+    g += `<circle cx="${x}" cy="${y}" r="3.7" fill="#fff" stroke="#333" stroke-width="1.6"/>`;
+    if(m>1){
+      const lx = cx+(R+13)*Math.cos(a), ly = cy+(R+13)*Math.sin(a)+4;
+      g += `<text x="${lx}" y="${ly}" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#555">${i%m}</text>`;
+    }
+  }
+  return g + `</svg>`;
+}
+
+/* ---- linear chains ------------------------------------------------------ */
+/* DSL:  o = vertex, x = crossed vertex
+        -  single      ..  dashed single
+        => =<  double with arrow right / left
+        #> #<  triple with arrow right / left
+        *      fat, unoriented        *> *<  fat with arrow            */
+function L(str, o={}){
+  const nodes=[], edges=[]; let i=0, idx=0, pend=null;
+  const push=(cross)=>{
+    const id='n'+idx; nodes.push({id,x:idx,y:0,cross:cross||false});
+    if(pend){ edges.push({a:'n'+(idx-1),b:id,...pend}); pend=null; }
+    idx++;
+  };
+  while(i<str.length){
+    const c=str[i];
+    if(c==='o'||c==='x'){ push(c==='x'); i++; }
+    else if(c==='-'){ pend={k:1,ar:0}; i++; }
+    else if(c==='.'&&str[i+1]==='.'){ pend={k:1,ar:0,dash:true}; i+=2; }
+    else if(c==='='||c==='#'){ const k=(c==='='?2:3); const d=str[i+1]; pend={k,ar:(d==='>'?1:-1)}; i+=2; }
+    else if(c==='*'){ const d=str[i+1]; if(d==='>'||d==='<'){pend={k:4,ar:(d==='>'?1:-1)}; i+=2;} else {pend={k:4,ar:0}; i++;} }
+    else i++;
+  }
+  (o.l||[]).forEach((v,j)=>{ if(nodes[j]&&v) nodes[j].l=v; });
+  (o.m||[]).forEach((v,j)=>{ if(nodes[j]&&v) nodes[j].m=v; });
+  const last=nodes[nodes.length-1], first=nodes[0];
+  if(o.forkR){
+    const t=o.tipR||{};
+    nodes.push({id:'rU',x:last.x+0.95,y:-0.45,l:t.l,lo:[9,-6],m:t.m,mo:[11,4]});
+    nodes.push({id:'rD',x:last.x+0.95,y: 0.45,l:t.l2!==undefined?t.l2:t.l,lo:[9,-4],m:t.m2!==undefined?t.m2:t.m,mo:[11,6]});
+    edges.push({a:last.id,b:'rU',k:1,ar:0},{a:last.id,b:'rD',k:1,ar:0});
+  }
+  if(o.forkL){
+    const t=o.tipL||{};
+    nodes.push({id:'lU',x:first.x-0.95,y:-0.45,m:t.m,mo:[-11,4]});
+    nodes.push({id:'lD',x:first.x-0.95,y: 0.45,m:t.m2!==undefined?t.m2:t.m,mo:[-11,6]});
+    edges.push({a:first.id,b:'lU',k:1,ar:0},{a:first.id,b:'lD',k:1,ar:0});
+  }
+  return {nodes,edges,orbits:o.orbits||[]};
+}
+
+/* ---- folded pictures for local indices ---------------------------------- */
+/*  rows      : number of Galois-conjugate branches (2, 3 or 4)
+    leftChain : k fixed vertices in a chain at the left (last one joins every row)
+    left:'arc': the first vertices of rows 0 and 1 are joined by an arc (adjacent pair)
+    right     : 'point' -> one fixed vertex joining the ends of all rows
+    row       : bond string for one branch (same DSL as L)
+    join      : {k,ar} for the bonds from the left chain into the rows (ar:+1 outward)
+    rightFork : attach two tips at the end of each row
+    fourCycle : the tips (or all rows) form a single orbit of size 4          */
+function LI(o){
+  const rows=o.rows||2, gap=o.rightFork?1.5:0.9, k=o.leftChain||0;
+  const nodes=[], edges=[], orbits=[];
+  const cy=0;
+  const rowY=i=>cy+(i-(rows-1)/2)*gap;
+  // left chain
+  for(let j=0;j<k;j++){
+    nodes.push({id:'c'+j,x:j,y:cy,l:(o.chainL||[])[j],m:(o.chainM||[])[j]});
+    if(j>0) edges.push({a:'c'+(j-1),b:'c'+j,k:1,ar:0});
+  }
+  const x0=k;
+  // rows
+  const rowNodes=[];
+  for(let i=0;i<rows;i++){
+    const sub=L(o.row); const ids=[];
+    sub.nodes.forEach(n=>{ const id='r'+i+'_'+n.id; ids.push(id); nodes.push({id,x:x0+n.x,y:rowY(i),cross:n.cross}); });
+    sub.edges.forEach(e=>edges.push({a:'r'+i+'_'+e.a,b:'r'+i+'_'+e.b,k:e.k,ar:e.ar,dash:e.dash}));
+    rowNodes.push(ids);
+    if(k) edges.push({a:'c'+(k-1),b:ids[0],k:(o.join&&o.join.k)||1,ar:(o.join&&o.join.ar)||0});
+  }
+  // interior orbits (same position in every row)
+  const len=rowNodes[0].length;
+  for(let j=0;j<len;j++) orbits.push(rowNodes.map(r=>r[j]));
+  // left arc
+  if(o.left==='arc') edges.push({a:rowNodes[0][0],b:rowNodes[1][0],arc:0.78});
+  // right arc (closes the cycle: the two branch-ends are adjacent in Δ₁)
+  if(o.right==='arc') edges.push({a:rowNodes[0][len-1],b:rowNodes[1][len-1],arc:-0.78});
+  // right closure
+  if(o.right==='point'){
+    const xr=x0+len-1+1;
+    nodes.push({id:'p',x:xr,y:cy});
+    rowNodes.forEach(r=>edges.push({a:r[len-1],b:'p',k:1,ar:0}));
+  }
+  // right forks
+  if(o.rightFork){
+    const xr=x0+len-1+1.05, tips=[];
+    rowNodes.forEach((r,i)=>{
+      const yA=cy-1.15+i*0.78, yB=cy+0.37+i*0.78;
+      const a='t'+i+'a', b='t'+i+'b';
+      nodes.push({id:a,x:xr,y:yA},{id:b,x:xr,y:yB});
+      edges.push({a:r[len-1],b:a,k:1,ar:0},{a:r[len-1],b:b,k:1,ar:0});
+      tips.push([a,b]);
+    });
+    if(o.fourCycle) orbits.push(tips.flat());
+    else { orbits.push([tips[0][0],tips[1][0]]); orbits.push([tips[0][1],tips[1][1]]); }
+  }
+  if(o.fourCycle && !o.rightFork){ /* rows themselves form one 4-orbit: already grouped */ }
+  const spec={nodes,edges,orbits};
+  if(o.left==='arc') spec.arcLeft=true;
+  if(o.right==='arc') spec.arcRight=true;
+  return spec;
+}
+
+/* ============================================================================
+   3. THE DATA.   (Your prose lives in the YOUR NOTES block above.)
+   ==========================================================================*/
+const HS='hs', S='s';
+
+const DATA = [
+/* ---------------------------------------------------------------- Table 4.2 */
+{
+  id:'A_n', tab:'4.2', fam:'A',
+  name: NM('','A','n'), cond:'n ≥ 2',
+  ars:'', idx: IX('1','A','(1)','n, n'),
+  rel:{text:'A cycle of length n + 1, all of whose vertices are hyperspecial.',
+    nodes:[
+      {id:'t',x:2,y:-0.7,m:HS,mo:[0,-11]},
+      {id:'b0',x:0,y:1,m:HS},{id:'b1',x:1,y:1,m:HS},{id:'b2',x:3,y:1,m:HS},{id:'b3',x:4,y:1,m:HS}],
+    edges:[{a:'t',b:'b0',k:1},{a:'b0',b:'b1',k:1},{a:'b1',b:'b2',k:1,dash:true},{a:'b2',b:'b3',k:1},{a:'b3',b:'t',k:1}]},
+},
+{
+  id:'A_1', tab:'4.2', fam:'A',
+  name: NM('','A','1'), cond:'', ars:'', idx: IX('1','A','(1)','1, 1'),
+  rel: L('o*o',{m:[HS,HS]})
+},
+{
+  id:'B_n', tab:'4.2', fam:'B',
+  name: NM('','B','n'), cond:'n ≥ 3', ars:'', idx: IX('','B','','n, n'),
+  rel: L('o=<o-o..o-o',{forkR:true,tipR:{m:HS}})
+},
+{
+  id:'B-C_n', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.2', fam:'A',
+  name: NM('','B-C','n'), cond:'n ≥ 3', ars:'', idx: IX('2','A','(1)','2n−1, n'),
+  rel: L('o=>o-o..o-o',{forkR:true,tipR:{m:S}})
+},
+{
+  id:'C_n', tab:'4.2', fam:'C',
+  name: NM('','C','n'), cond:'n ≥ 2', ars:'', idx: IX('','C','(1)','n, n'),
+  rel: L('o=>o-o..o-o=<o',{m:[HS,'','','','',HS]})
+},
+{
+  id:'C-B_n', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.2', fam:'D',
+  name: NM('','C-B','n'), cond:'n ≥ 2', ars:'', idx: IX('2','D','(1)','n+1, n'),
+  rel: L('o=<o-o..o-o=>o',{m:[S,'','','','',S]})
+},
+{
+  id:'C-BC_n', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.2', fam:'A',
+  name: NM('','C-BC','n'), cond:'n ≥ 2', ars:'', idx: IX('2','A','(1)','2n, n'),
+  rel: L('o=<o-o..o-o=<o',{m:[S,'','','','',S]})
+},
+{
+  id:'C-BC_1', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.2', fam:'A',
+  name: NM('','C-BC','1'), cond:'', ars:'', idx: IX('2','A','(1)','2, 1'),
+  rel: L('o*<o',{m:[S,S]})
+},
+{
+  id:'D_n', tab:'4.2', fam:'D',
+  name: NM('','D','n'), cond:'n ≥ 4', ars:'', idx: IX('1','D','(1)','n, n'),
+  rel: L('o-o..o-o',{forkL:true,forkR:true,tipL:{m:HS},tipR:{m:HS}})
+},
+{
+  id:'E_6', tab:'4.2', fam:'E',
+  name: NM('','E','6'), cond:'', ars:'', idx: IX('1','E','0','6, 6'),
+  rel:{nodes:[{id:'a',x:0,y:2,m:HS},{id:'b',x:1,y:2},{id:'c',x:2,y:2},{id:'d',x:3,y:2},{id:'e',x:4,y:2,m:HS},
+              {id:'f',x:2,y:1},{id:'g',x:2,y:0,m:HS,mo:[12,4]}],
+        edges:[{a:'a',b:'b',k:1},{a:'b',b:'c',k:1},{a:'c',b:'d',k:1},{a:'d',b:'e',k:1},{a:'c',b:'f',k:1},{a:'f',b:'g',k:1}]},
+},
+{
+  id:'E_7', tab:'4.2', fam:'E',
+  name: NM('','E','7'), cond:'', ars:'', idx: IX('','E','0','7, 7'),
+  rel:{nodes:[{id:'h0',x:0,y:1,m:HS},{id:'h1',x:1,y:1},{id:'h2',x:2,y:1},{id:'h3',x:3,y:1},{id:'h4',x:4,y:1},
+              {id:'h5',x:5,y:1},{id:'h6',x:6,y:1,m:HS},{id:'v',x:3,y:0}],
+        edges:[{a:'h0',b:'h1',k:1},{a:'h1',b:'h2',k:1},{a:'h2',b:'h3',k:1},{a:'h3',b:'h4',k:1},{a:'h4',b:'h5',k:1},{a:'h5',b:'h6',k:1},{a:'h3',b:'v',k:1}]},
+},
+{
+  id:'E_8', tab:'4.2', fam:'E',
+  name: NM('','E','8'), cond:'', ars:'', idx: IX('','E','0','8, 8'),
+  rel:{nodes:[{id:'h0',x:0,y:1,m:HS},{id:'h1',x:1,y:1},{id:'h2',x:2,y:1},{id:'h3',x:3,y:1},{id:'h4',x:4,y:1},
+              {id:'h5',x:5,y:1},{id:'h6',x:6,y:1},{id:'h7',x:7,y:1},{id:'v',x:5,y:0}],
+        edges:[{a:'h0',b:'h1',k:1},{a:'h1',b:'h2',k:1},{a:'h2',b:'h3',k:1},{a:'h3',b:'h4',k:1},{a:'h4',b:'h5',k:1},{a:'h5',b:'h6',k:1},{a:'h6',b:'h7',k:1},{a:'h5',b:'v',k:1}]},
+},
+{
+  id:'F_4', tab:'4.2', fam:'F',
+  name: NM('','F','4'), cond:'', ars:'', idx: IX('','F','0','4, 4'),
+  rel: L('o-o-o=>o-o',{m:[HS]})
+},
+{
+  id:'F_4^I', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.2', fam:'E',
+  name: NM('','F','4')+'<sup>I</sup>', cond:'', ars:'', idx: IX('2','E','2','6, 4'),
+  rel: L('o-o-o=<o-o',{m:[S]})
+},
+{
+  id:'G_2', tab:'4.2', fam:'G',
+  name: NM('','G','2'), cond:'', ars:'', idx: IX('','G','','2, 2'),
+  rel: L('o-o#>o',{m:[HS]})
+},
+{
+  id:'G_2^I', inv:'One for each Galois extension <i>L</i>/<i>K</i> that is cyclic of degree 3 or non-cyclic of degree 6.', tab:'4.2', fam:'D',
+  name: NM('','G','2')+'<sup>I</sup>', cond:'', ars:'',
+  idx: IX('3','D','','4, 2')+' &nbsp;or&nbsp; '+IX('6','D','','4, 2'),
+  rel: L('o-o#<o',{m:[S]})
+},
+
+/* ---------------------------------------------------------------- Table 4.3 */
+{
+  id:'dA_md-1', inv:'One for each pair {<i>D</i>, <i>D</i><sup>op</sup>} of opposite central division algebras of degree <i>d</i>: ½&#966;(<i>d</i>) in all, so more than one as soon as <i>d</i> ≥ 5.', tab:'4.3', fam:'A',
+  name: NM('d','A','md−1'), cond:'m ≥ 3, d ≥ 2',
+  ars: AR('A','','m−1'), idx: IX('1','A','(d)','md−1, m−1'),
+  li:{text:'Δ<sub>1</sub> is a cycle of length md, on which Gal(K<sub>1</sub>/K) acts through a cyclic group of order d generated by a rotation of the cycle.',
+      svg: ringDiag(12,4),
+      caption:'Drawn for m = 4, d = 3. Frobenius rotates the md-cycle by m steps; vertices carrying the same label form one orbit, so there are m orbits, each of d vertices.'},
+  rel:{text:'Δ is a cycle of length m, all of whose vertices are special but not hyperspecial and carry the number d.',
+      nodes:[{id:'t',x:2,y:-0.7,l:'d',lo:[0,-11],m:'s',mo:[13,5]},
+             {id:'b0',x:0,y:1,l:'d',m:'s'},{id:'b1',x:1,y:1,l:'d',m:'s'},
+             {id:'b2',x:3,y:1,l:'d',m:'s'},{id:'b3',x:4,y:1,l:'d',m:'s'}],
+      edges:[{a:'t',b:'b0',k:1},{a:'b0',b:'b1',k:1},{a:'b1',b:'b2',k:1,dash:true},{a:'b2',b:'b3',k:1},{a:'b3',b:'t',k:1}]},
+},
+{
+  id:'dA_2d-1', inv:'One for each pair {<i>D</i>, <i>D</i><sup>op</sup>} of opposite central division algebras of degree <i>d</i>: ½&#966;(<i>d</i>) in all, so more than one as soon as <i>d</i> ≥ 5.', tab:'4.3', fam:'A',
+  name: NM('d','A','2d−1'), cond:'d ≥ 2',
+  ars: AR('A','','1'), idx: IX('1','A','(d)','2d−1, 1'),
+  li:{text:'Δ<sub>1</sub> is as above with m = 2.',
+      svg: ringDiag(8,2),
+      caption:'Drawn for d = 4. The rotation is by two steps, so the two orbits are the even and the odd vertices of the 2d-cycle.'},
+  rel: L('o*o',{l:['d','d'],m:[S,S]})
+},
+{
+  id:'dA_d-1', inv:'One for each pair {<i>D</i>, <i>D</i><sup>op</sup>} of opposite central division algebras of degree <i>d</i>: ½&#966;(<i>d</i>) in all, so more than one as soon as <i>d</i> ≥ 5.', tab:'4.3', fam:'A',
+  name: NM('d','A','d−1'), cond:'d ≥ 2',
+  ars:'∅', idx: IX('1','A','(d)','d−1, 0'),
+  li:{text:'Δ<sub>1</sub> is as above with m = 1; or, if d = 2, it consists of a fat segment whose two vertices are permuted by Gal(K<sub>1</sub>/K).',
+      svg: '<div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">' + ringDiag(5,1)
+           + svgDiag({nodes:[{id:'a',x:0,y:0},{id:'b',x:1,y:0}],edges:[{a:'a',b:'b',k:4,ar:0}],orbits:[['a','b']]})
+           + '</div>',
+      caption:'Left: drawn for d = 5 — the rotation is by one step, so the d-cycle is a single orbit and Δ = ∅. Right: the degenerate case d = 2, where the cycle is the fat segment whose two vertices are exchanged.'},
+  rel:{text:'Δ = ∅  (the group is anisotropic; this is the one type whose vertices of Δ<sub>1</sub> are not all distinguished).'},
+},
+{
+  id:'2A\'_2m-1', tab:'4.3', fam:'A',
+  name: NM('2','A′','2m−1'), cond:'m ≥ 2',
+  ars: AR('C','','m'), idx: IX('2','A','(1)','2m−1, m'),
+  li: LI({rows:2,leftChain:1,right:'point',row:'o-o..o-o'}),
+  rel: L('o=>o-o..o-o=<o',{l:['','2','2','2','2',''],m:[HS,'','','','',HS]}),
+},
+{
+  id:'2A\'\'_2m-1', tab:'4.3', fam:'A',
+  name: NM('2','A″','2m−1'), cond:'m ≥ 3',
+  ars: AR('C-BC','II','m−1'), idx: IX('2','A','(1)','2m−1, m−1'),
+  li: LI({rows:2,left:'arc',right:'arc',row:'o-o..o-o'}),
+  rel: L('x=<o-o..o-o=>x',{l:['3','2','2','2','2','3'],m:[S,'','','','',S]}),
+},
+{
+  id:'2A\'\'_3', tab:'4.3', fam:'A',
+  name: NM('2','A″','3'), cond:'',
+  ars: AR('C-BC','II','1'), idx: IX('2','A','(1)','3, 1'),
+  li: LI({rows:2,left:'arc',right:'arc',row:'o-o'}),
+  rel: L('x*x',{l:['3','3'],m:[S,S]}),
+},
+{
+  id:'2A\'_2m', tab:'4.3', fam:'A',
+  name: NM('2','A′','2m'), cond:'m ≥ 2',
+  ars: AR('C-BC','IV','m'), idx: IX('2','A','(1)','2m, m'),
+  li: LI({rows:2,left:'arc',right:'point',row:'o-o..o-o'}),
+  rel: L('x=<o-o..o-o=<o',{l:['3','2','2','2','2',''],m:[S,'','','','',HS]}),
+},
+{
+  id:'2A\'_2', tab:'4.3', fam:'A',
+  name: NM('2','A′','2'), cond:'',
+  ars: AR('C-BC','IV','1'), idx: IX('2','A','(1)','2, 1'),
+  li: LI({rows:2,left:'arc',right:'point',row:'o'}),
+  rel: L('x*<o',{l:['3',''],m:[S,HS]}),
+},
+{
+  id:'2B_n', tab:'4.3', fam:'B',
+  name: NM('2','B','n'), cond:'n ≥ 3',
+  ars: AR('C-B','','n−1'), idx: IX('','B','','n, n−1'),
+  li: L('o-o..o-o=>o',{forkL:true,orbits:[['lU','lD']]}),
+  rel: L('o=<o-o..o-o=>o',{l:['2','','','','',''],m:[S,'','','','',S]}),
+},
+{
+  id:'2B-C_n', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.3', fam:'A',
+  name: NM('2','B-C','n'), cond:'n ≥ 3',
+  ars: AR('C-BC','III','n−1'), idx: IX('2','A','(1)','2n−1, n−1'),
+  li: L('o-o..o-o=<o',{forkL:true,orbits:[['lU','lD']]}),
+  rel: L('o=<o-o..o-o=<o',{l:['2','','','','',''],m:[S,'','','','',S]}),
+},
+{
+  id:'2C_2m-1', tab:'4.3', fam:'C',
+  name: NM('2','C','2m−1'), cond:'m ≥ 3',
+  ars: AR('C-BC','IV','m−1'), idx: IX('','C','(2)','2m−1, m−1'),
+  li: LI({rows:2,left:'arc',row:'o-o..o-o=<o'}),
+  rel: L('x=<o-o..o-o=<o',{l:['3','2','2','2','2','2'],m:[S,'','','','',S]}),
+},
+{
+  id:'2C_3', tab:'4.3', fam:'C',
+  name: NM('2','C','3'), cond:'',
+  ars: AR('C-BC','IV','1'), idx: IX('','C','(2)','3, 1'),
+  li: LI({rows:2,left:'arc',row:'o=<o'}),
+  rel: L('x*<o',{l:['3','2'],m:[S,S]}),
+},
+{
+  id:'2C_2m', tab:'4.3', fam:'C',
+  name: NM('2','C','2m'), cond:'m ≥ 2',
+  ars: AR('C','','m'), idx: IX('','C','(2)','2m, m'),
+  li: LI({rows:2,leftChain:1,row:'o-o..o-o=<o'}),
+  rel: L('o=>o-o..o-o=<o',{l:['','2','2','2','2','2'],m:[S,'','','','',S]}),
+},
+{
+  id:'2C_2', tab:'4.3', fam:'C',
+  name: NM('2','C','2'), cond:'',
+  ars: AR('A','','1'), idx: IX('','C','(2)','2, 1'),
+  li: LI({rows:2,leftChain:1,row:'o',join:{k:2,ar:-1}}),
+  rel: L('o*o',{l:['','2'],m:[S,S]}),
+},
+{
+  id:'2C-B_2m-1', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.3', fam:'D',
+  name: NM('2','C-B','2m−1'), cond:'m ≥ 3',
+  ars: AR('C-BC','I','m−1'), idx: IX('2','D','(2)','2m, m−1'),
+  li: LI({rows:2,left:'arc',row:'o-o..o-o=>o'}),
+  rel: L('x=<o-o..o-o=>o',{l:['3','2','2','2','2','2'],m:[S,'','','','',S]}),
+},
+{
+  id:'2C-B_3', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.3', fam:'D',
+  name: NM('2','C-B','3'), cond:'',
+  ars: AR('C-BC','I','1'), idx: IX('2','D','(2)','4, 1'),
+  li: LI({rows:2,left:'arc',row:'o=>o'}),
+  rel: L('x*o',{l:['3','2'],m:[S,S]}),
+},
+{
+  id:'2C-B_2m', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.3', fam:'D',
+  name: NM('2','C-B','2m'), cond:'m ≥ 2',
+  ars: AR('C-BC','III','m'), idx: IX('2','D','(2)','2m+1, m'),
+  li: LI({rows:2,leftChain:1,row:'o-o..o-o=>o',join:{k:1,ar:0}}),
+  rel: L('o=>o-o..o-o=>o',{l:['','2','2','2','2','2'],m:[S,'','','','',S]}),
+},
+{
+  id:'2C-B_2', inv:'One for each <b>ramified quadratic extension</b> <i>L</i>/<i>K</i> (the <i>L</i> of §4.4).', tab:'4.3', fam:'D',
+  name: NM('2','C-B','2'), cond:'',
+  ars: AR('C-BC','III','1'), idx: IX('2','D','(2)','3, 1'),
+  li: LI({rows:2,leftChain:1,row:'o',join:{k:2,ar:1}}),
+  rel: L('o*>o',{l:['','2'],m:[S,S]}),
+},
+{
+  id:'2D_n', tab:'4.3', fam:'D',
+  name: NM('2','D','n'), cond:'n ≥ 4',
+  ars: AR('B','','n−1'), idx: IX('2','D','(1)','n, n−1'),
+  li: L('o-o..o-o',{forkL:true,forkR:true,orbits:[['lU','lD']]}),
+  rel: L('o=<o-o..o-o',{l:['2'],m:[S],forkR:true,tipR:{m:HS}}),
+},
+{
+  id:'2D\'_n', tab:'4.3', fam:'D',
+  name: NM('2','D′','n'), cond:'n ≥ 4',
+  ars: AR('C-B','','n−2'), idx: IX('1','D','(1)','n, n−2'),
+  li: L('o-o..o-o',{forkL:true,forkR:true,orbits:[['lU','lD'],['rU','rD']]}),
+  rel: L('o=<o-o..o-o=>o',{l:['2','','','','','2'],m:[S,'','','','',S]}),
+},
+{
+  id:'2D\'\'_2m', tab:'4.3', fam:'D',
+  name: NM('2','D″','2m'), cond:'m ≥ 3',
+  ars: AR('B-C','','m'), idx: IX('1','D','(2)','2m, m'),
+  li: LI({rows:2,leftChain:1,row:'o-o..o-o',rightFork:true}),
+  rel: L('o=>o-o..o-o',{l:['','2','2','2','2'],forkR:true,tipR:{l:'2',m:S}}),
+},
+{
+  id:'2D\'\'_2m+1', tab:'4.3', fam:'D',
+  name: NM('2','D″','2m+1'), cond:'m ≥ 3',
+  ars: AR('B-BC','','m'), idx: IX('2','D','(2)','2m+1, m'),
+  li: LI({rows:2,left:'arc',row:'o-o..o-o',rightFork:true}),
+  rel: L('x=<o-o..o-o',{l:['3','2','2','2','2'],m:[S],forkR:true,tipR:{l:'2',m:S}}),
+},
+{
+  id:'2D\'\'_5', tab:'4.3', fam:'D',
+  name: NM('2','D″','5'), cond:'',
+  ars: AR('B-BC','','2'), idx: IX('2','D','(2)','5, 2'),
+  arsnote:'This "échelonnage" is missing from the table of Bruhat–Tits I, p.&nbsp;29 (Tits\' footnote).',
+  li: LI({rows:2,left:'arc',row:'o',rightFork:true}),
+  rel:{nodes:[{id:'X',x:0,y:0,cross:true,l:'3',m:S,mo:[-4,17]},
+              {id:'u',x:1,y:-0.5,l:'2',lo:[9,-5],m:S,mo:[11,5]},
+              {id:'d',x:1,y:0.5,l:'2',lo:[9,-4],m:S,mo:[11,6]}],
+       edges:[{a:'X',b:'u',k:2,ar:-1},{a:'X',b:'d',k:2,ar:-1}]},
+},
+{
+  id:'3D_4', tab:'4.3', fam:'D',
+  name: NM('3','D','4'), cond:'',
+  ars: AR('G','','2'), idx: IX('3','D','','4, 2'),
+  li: LI({rows:3,leftChain:2,row:'o'}),
+  rel: L('o-o#>o',{l:['','','3'],m:[HS,'','']}),
+},
+{
+  id:'4D_2m', tab:'4.3', fam:'D',
+  name: NM('4','D','2m'), cond:'m ≥ 3',
+  ars: AR('C-BC','III','m−1'), idx: IX('2','D','(2)','2m, m−1'),
+  li: LI({rows:2,leftChain:1,row:'o-o..o-o',rightFork:true,fourCycle:true}),
+  rel: L('o=>o-o..o-o=>o',{l:['','2','2','2','2','4'],m:[S,'','','','',S]}),
+},
+{
+  id:'4D_4', tab:'4.3', fam:'D',
+  name: NM('4','D','4'), cond:'',
+  ars: AR('C-BC','III','1'), idx: IX('2','D','(2)','4, 1'),
+  li: LI({rows:4,leftChain:1,row:'o'}),
+  rel: L('o*>o',{l:['','4'],m:[S,S]}),
+},
+{
+  id:'4D_2m+1', tab:'4.3', fam:'D',
+  name: NM('4','D','2m+1'), cond:'m ≥ 3',
+  ars: AR('C-BC','I','m−1'), idx: IX('1','D','(2)','2m+1, m−1'),
+  li: LI({rows:2,left:'arc',row:'o-o..o-o',rightFork:true,fourCycle:true}),
+  rel: L('x=<o-o..o-o=>o',{l:['3','2','2','2','2','4'],m:[S,'','','','',S]}),
+},
+{
+  id:'4D_5', tab:'4.3', fam:'D',
+  name: NM('4','D','5'), cond:'',
+  ars: AR('C-BC','I','1'), idx: IX('1','D','(2)','5, 1'),
+  li: LI({rows:2,left:'arc',row:'o',rightFork:true,fourCycle:true}),
+  rel: L('x*o',{l:['3','4'],m:[S,S]}),
+},
+{
+  id:'2E_6', tab:'4.3', fam:'E',
+  name: NM('2','E','6'), cond:'',
+  ars: AR('F','','4'), idx: IX('2','E','2','6, 4'),
+  li: LI({rows:2,leftChain:3,row:'o-o'}),
+  rel: L('o-o-o=>o-o',{l:['','','','2','2'],m:[HS]}),
+},
+{
+  id:'3E_6', tab:'4.3', fam:'E',
+  name: NM('3','E','6'), cond:'',
+  ars: 'G'+SS('I','2'), idx: IX('1','E','16','6, 2'),
+  li: LI({rows:3,leftChain:1,row:'o-o'}),
+  rel: L('o#>o-o',{l:['','3','3'],m:['','',S]}),
+},
+{
+  id:'2E_7', tab:'4.3', fam:'E',
+  name: NM('2','E','7'), cond:'',
+  ars: 'F'+SS('I','4'), idx: IX('','E','9','7, 4'),
+  idxnote:'Corrected: the Corvallis table prints E<sup>5</sup><sub>7,4</sub>, a misprint — the Boulder table [22] has 9, as it must, the anisotropic kernel being of type 3A<sub>1</sub>.',
+  li: LI({rows:2,leftChain:2,row:'o-o-o'}),
+  rel: L('o-o=>o-o-o',{l:['','','2','2','2'],m:['','','','',S]}),
+}
+];
+
+/* ============================================================================
+   4. Rendering
+   ==========================================================================*/
+/* --- addition of this page: split / quasi-split / not quasi-split, and splitting over K_1 ---
+   q: 'split' | 'qs' (quasi-split, not split) | 'nqs' (not quasi-split);  u: splits over the maximal unramified extension K_1 */
+const SPLITTING = {
+  'A_n':{q:'split',u:1}, 'A_1':{q:'split',u:1}, 'B_n':{q:'split',u:1}, 'C_n':{q:'split',u:1}, 'D_n':{q:'split',u:1},
+  'E_6':{q:'split',u:1}, 'E_7':{q:'split',u:1}, 'E_8':{q:'split',u:1}, 'F_4':{q:'split',u:1}, 'G_2':{q:'split',u:1},
+  'B-C_n':{q:'qs',u:0}, 'C-B_n':{q:'qs',u:0}, 'C-BC_n':{q:'qs',u:0}, 'C-BC_1':{q:'qs',u:0}, 'F_4^I':{q:'qs',u:0}, 'G_2^I':{q:'qs',u:0},
+  'dA_md-1':{q:'nqs',u:1}, 'dA_2d-1':{q:'nqs',u:1}, 'dA_d-1':{q:'nqs',u:1},
+  "2A'_2m-1":{q:'qs',u:1}, "2A'_2m":{q:'qs',u:1}, "2A'_2":{q:'qs',u:1},
+  "2A''_2m-1":{q:'nqs',u:1}, "2A''_3":{q:'nqs',u:1},
+  '2B_n':{q:'nqs',u:1}, '2B-C_n':{q:'nqs',u:0},
+  '2C_2m-1':{q:'nqs',u:1}, '2C_3':{q:'nqs',u:1}, '2C_2m':{q:'nqs',u:1}, '2C_2':{q:'nqs',u:1},
+  '2C-B_2m-1':{q:'nqs',u:0}, '2C-B_3':{q:'nqs',u:0}, '2C-B_2m':{q:'nqs',u:0}, '2C-B_2':{q:'nqs',u:0},
+  '2D_n':{q:'qs',u:1}, "2D'_n":{q:'nqs',u:1}, "2D''_2m":{q:'nqs',u:1}, "2D''_2m+1":{q:'nqs',u:1}, "2D''_5":{q:'nqs',u:1},
+  '3D_4':{q:'qs',u:1}, '4D_2m':{q:'nqs',u:1}, '4D_4':{q:'nqs',u:1}, '4D_2m+1':{q:'nqs',u:1}, '4D_5':{q:'nqs',u:1},
+  '2E_6':{q:'qs',u:1}, '3E_6':{q:'nqs',u:1}, '2E_7':{q:'nqs',u:1}
+};
+DATA.forEach(e=>{ if(!SPLITTING[e.id]) console.warn('no splitting data for', e.id); });
+
+/* --- addition of this page: pi_1 of the adjoint group, inner forms (Kottwitz), class of G, Kottwitz sign --- */
+const Zm = n=>`&#x2124;/${n}`, V4='(&#x2124;/2)<sup>2</sup>';
+const DN = (act)=>`${Zm(4)} (n odd), ${V4} (n even); ${act}`;
+const INV = {
+  'A_n':{pi:`${Zm('(n+1)')}, trivial`, co:Zm('(n+1)'), cl:'0', e:'+1'},
+  'A_1':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'0', e:'+1'},
+  'B_n':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'0', e:'+1'},
+  'C_n':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'0', e:'+1'},
+  'D_n':{pi:DN('trivial'), co:`${Zm(4)} or ${V4}`, cl:'0', e:'+1'},
+  'E_6':{pi:`${Zm(3)}, trivial`, co:Zm(3), cl:'0', e:'+1'},
+  'E_7':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'0', e:'+1'},
+  'E_8':{pi:'0', co:'0', cl:'0', e:'+1'}, 'F_4':{pi:'0', co:'0', cl:'0', e:'+1'}, 'G_2':{pi:'0', co:'0', cl:'0', e:'+1'},
+  'B-C_n':{pi:`${Zm('2n')}, <i>I</i> acts by &minus;1`, co:Zm(2), cl:'0', e:'+1'},
+  'C-B_n':{pi:`type D<sub>n+1</sub>: ${Zm(4)} (n even), ${V4} (n odd); <i>I</i> acts by the outer automorphism`, co:Zm(2), cl:'0', e:'+1'},
+  'C-BC_n':{pi:`${Zm('(2n+1)')}, <i>I</i> acts by &minus;1`, co:'0', cl:'0', e:'+1'},
+  'C-BC_1':{pi:`${Zm(3)}, <i>I</i> acts by &minus;1`, co:'0', cl:'0', e:'+1'},
+  'F_4^I':{pi:`type E<sub>6</sub>: ${Zm(3)}, <i>I</i> acts by &minus;1`, co:'0', cl:'0', e:'+1'},
+  'G_2^I':{pi:`type D<sub>4</sub>: ${V4}, &Gamma; acts by triality`, co:'0', cl:'0', e:'+1'},
+  'dA_md-1':{pi:`${Zm('md')}, trivial`, co:Zm('md'), cl:'m&middot;j, j &isin; (&#x2124;/d)<sup>&times;</sup> (Hasse invariant j/d of D), up to j &harr; &minus;j', e:'(&minus;1)<sup>m(d&minus;1)</sup>'},
+  'dA_2d-1':{pi:`${Zm('2d')}, trivial`, co:Zm('2d'), cl:'2j, j &isin; (&#x2124;/d)<sup>&times;</sup>, up to j &harr; &minus;j', e:'+1'},
+  'dA_d-1':{pi:`${Zm('d')}, trivial`, co:Zm('d'), cl:'j &isin; (&#x2124;/d)<sup>&times;</sup>, up to j &harr; &minus;j', e:'(&minus;1)<sup>d&minus;1</sup>'},
+  "2A'_2m-1":{pi:`${Zm('2m')}, Frob acts by &minus;1`, co:Zm(2), cl:'0', e:'+1'},
+  "2A''_2m-1":{pi:`${Zm('2m')}, Frob acts by &minus;1`, co:Zm(2), cl:'1', e:'&minus;1'},
+  "2A''_3":{pi:`${Zm(4)}, Frob acts by &minus;1`, co:Zm(2), cl:'1', e:'&minus;1'},
+  "2A'_2m":{pi:`${Zm('(2m+1)')}, Frob acts by &minus;1`, co:'0', cl:'0', e:'+1'},
+  "2A'_2":{pi:`${Zm(3)}, Frob acts by &minus;1`, co:'0', cl:'0', e:'+1'},
+  '2B_n':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'1', e:'&minus;1'},
+  '2B-C_n':{pi:`${Zm('2n')}, <i>I</i> acts by &minus;1`, co:Zm(2), cl:'1', e:'&minus;1'},
+  '2C_2m-1':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'1', e:'(&minus;1)<sup>m</sup>'},
+  '2C_3':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'1', e:'+1'},
+  '2C_2m':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'1', e:'(&minus;1)<sup>m</sup>'},
+  '2C_2':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'1', e:'&minus;1'},
+  '2C-B_2m-1':{pi:`type D<sub>2m</sub>: ${V4}, <i>I</i> acts by the outer automorphism`, co:Zm(2), cl:'1', e:'(&minus;1)<sup>m</sup>'},
+  '2C-B_3':{pi:`type D<sub>4</sub>: ${V4}, <i>I</i> acts by an outer automorphism of order 2`, co:Zm(2), cl:'1', e:'+1'},
+  '2C-B_2m':{pi:`type D<sub>2m+1</sub>: ${Zm(4)}, <i>I</i> acts by &minus;1`, co:Zm(2), cl:'1', e:'(&minus;1)<sup>m</sup>'},
+  '2C-B_2':{pi:`type D<sub>3</sub>: ${Zm(4)}, <i>I</i> acts by &minus;1`, co:Zm(2), cl:'1', e:'&minus;1'},
+  '2D_n':{pi:DN('Frob acts by the outer automorphism'), co:Zm(2), cl:'0', e:'+1'},
+  "2D'_n":{pi:DN('trivial'), co:`${Zm(4)} or ${V4}`, cl:'the generator of &pi;<sub>1</sub>(SO<sub>2n</sub>) &sub; &pi;<sub>1</sub>(PSO<sub>2n</sub>): 2 (n odd), the element fixed by the outer automorphism (n even)', e:'+1'},
+  "2D''_2m":{pi:`${V4}, trivial`, co:V4, cl:'one of the two non-zero elements moved by the outer automorphism', e:'(&minus;1)<sup>m</sup>'},
+  "2D''_2m+1":{pi:`${Zm(4)}, Frob acts by &minus;1`, co:Zm(2), cl:'1', e:'(&minus;1)<sup>m</sup>'},
+  "2D''_5":{pi:`${Zm(4)}, Frob acts by &minus;1`, co:Zm(2), cl:'1', e:'+1'},
+  '3D_4':{pi:`${V4}, Frob acts by triality`, co:'0', cl:'0', e:'+1'},
+  '4D_2m':{pi:`${V4}, Frob acts by the outer automorphism`, co:Zm(2), cl:'1', e:'(&minus;1)<sup>m</sup>'},
+  '4D_4':{pi:`${V4}, Frob acts by an outer automorphism of order 2`, co:Zm(2), cl:'1', e:'+1'},
+  '4D_2m+1':{pi:`${Zm(4)}, trivial`, co:Zm(4), cl:'&plusmn;1', e:'(&minus;1)<sup>m</sup>'},
+  '4D_5':{pi:`${Zm(4)}, trivial`, co:Zm(4), cl:'&plusmn;1', e:'+1'},
+  '2E_6':{pi:`${Zm(3)}, Frob acts by &minus;1`, co:'0', cl:'0', e:'+1'},
+  '3E_6':{pi:`${Zm(3)}, trivial`, co:Zm(3), cl:'&plusmn;1', e:'+1'},
+  '2E_7':{pi:`${Zm(2)}, trivial`, co:Zm(2), cl:'1', e:'&minus;1'}
+};
+DATA.forEach(e=>{ if(!INV[e.id]) console.warn('no pi_1 data for', e.id); });
+const QTXT = {split:'split', qs:'quasi-split', nqs:'not quasi-split'};
+function qtag(e){ const x=SPLITTING[e.id]; return x?`<span class="tag ${x.q}">${QTXT[x.q]}</span>`:'?'; }
+function utag(e){ const x=SPLITTING[e.id]; return x?(x.u?'<span class="tag ur">yes</span>':'<span class="tag ram">no</span>'):'?'; }
+
+function dbox(title, obj, extra){
+  if(!obj) return '';
+  let inner='';
+  if(obj.text)  inner += `<div class="dtext">${obj.text}</div>`;
+  if(obj.svg)   inner += `<div class="in">${obj.svg}</div>`;
+  if(obj.nodes) inner += `<div class="in">${svgDiag(obj)}</div>`;
+  if(obj.caption) inner += `<div class="fn">${obj.caption}</div>`;
+  return `<div class="dbox"><h3>${title}</h3>${inner}${extra?`<div class="fn">${extra}</div>`:''}</div>`;
+}
+
+const NOTES = {};
+document.querySelectorAll('#notes > div[data-id]').forEach(d=>{ NOTES[d.dataset.id] = d.innerHTML.trim(); });
+
+function blank(label, id){
+  const val = NOTES[id] || '';
+  return `<div class="blank${val?'':' empty'}">
+    <div class="bh"><span>${label}</span></div>
+    <div class="body mj">${val}</div></div>`;
+}
+
+function card(e){
+  const li = e.li ? dbox('Local index — Δ<sub>1</sub> with the Gal(K<sub>1</sub>/K)-orbits', e.li) : '';
+  const rel = dbox(e.tab==='4.2' ? 'Local Dynkin diagram Δ = Δ<sub>1</sub>' : 'Relative local Dynkin diagram Δ', e.rel, e.relnote);
+  return `<section class="card" id="e-${encodeURIComponent(e.id)}">
+    <div class="chead">
+      <span class="nm">${e.name}</span>
+      ${e.cond?`<span class="cond">(${e.cond})</span>`:''}
+      <span class="badge">Table ${e.tab}</span>
+    </div>
+    <div class="kv">
+      <div><div class="k">Affine root system (échelonnage)</div><div class="v">${e.ars || '<span style="color:#777;font-size:.86rem;font-family:var(--sans)">same as the name (residually split)</span>'}</div>${e.arsnote?`<div class="fn">${e.arsnote}</div>`:''}</div>
+      <div><div class="k">Index (Boulder notation)</div><div class="v">${e.idx}</div>${e.idxnote?`<div class="fn">${e.idxnote}</div>`:''}</div>
+      <div><div class="k">Central isogeny classes (§4.5)</div><div class="v" style="font-size:.92rem;font-family:var(--sans)">${e.inv || 'Unique.'}</div></div>
+      <div><div class="k">Split?</div><div class="v">${qtag(e)}</div></div>
+      <div><div class="k">Splits over <i>K&#x306;</i>?</div><div class="v">${utag(e)}</div></div>
+      <div><div class="k"><span class="nt">&pi;<sub>1</sub>(<i>G</i><sub>ad</sub>)</span> with <span class="nt">&Gamma;</span>-action</div><div class="v" style="font-size:.95rem">${(INV[e.id]||{}).pi||'?'}</div></div>
+      <div><div class="k">Inner forms: <span class="nt">&pi;<sub>1</sub>(<i>G</i>*<sub>ad</sub>)<sub>&Gamma;</sub></span></div><div class="v" style="font-size:.95rem">${(INV[e.id]||{}).co||'?'}</div></div>
+      <div><div class="k">Class of <span class="nt"><i>G</i></span></div><div class="v" style="font-size:.95rem">${(INV[e.id]||{}).cl||'?'}</div></div>
+      <div><div class="k">Kottwitz sign <span class="nt"><i>e</i>(<i>G</i>)</span></div><div class="v" style="font-size:.95rem">${(INV[e.id]||{}).e||'?'}</div></div>
+    </div>
+    <div class="diagrow">${li}${rel}</div>
+    ${blank('Interpretation — Tits §4.4', e.id)}
+  </section>`;
+}
+
+function navitem(e){
+  return `<li><a href="#e-${encodeURIComponent(e.id)}" data-id="${e.id}">${e.name}${e.cond?`<span class="cd">${e.cond}</span>`:''}</a></li>`;
+}
+
+const d42 = DATA.filter(e=>e.tab==='4.2'), d43 = DATA.filter(e=>e.tab==='4.3');
+document.getElementById('nav42').innerHTML = d42.map(navitem).join('');
+document.getElementById('nav43').innerHTML = d43.map(navitem).join('');
+document.getElementById('cards42').innerHTML = d42.map(card).join('');
+document.getElementById('cards43').innerHTML = d43.map(card).join('');
+document.getElementById('ovbody').innerHTML = DATA.map(e=>
+  `<tr data-id="${e.id}"><td><a href="#e-${encodeURIComponent(e.id)}">${e.name}</a></td>
+   <td class="c">${e.cond||''}</td><td>${e.ars||'—'}</td><td>${e.idx}</td><td>${qtag(e)}</td><td>${utag(e)}</td></tr>`).join('');
+
+/* --- filter --- */
+const strip = s => s.replace(/<[^>]+>/g,'').replace(/\s+/g,'').toLowerCase();
+const hay = {}; DATA.forEach(e=>{const x=SPLITTING[e.id]||{}; hay[e.id]=strip(e.name+' '+e.ars+' '+e.idx+' '+e.id+' '+(e.cond||'')+' '+(QTXT[x.q]||'')+' '+(x.u?'splits over Kbreve':'does not split over Kbreve'));});
+document.getElementById('q').addEventListener('input', ev=>{
+  const q = strip(ev.target.value);
+  DATA.forEach(e=>{
+    const show = !q || hay[e.id].includes(q);
+    const c = document.getElementById('e-'+encodeURIComponent(e.id));
+    if(c) c.classList.toggle('hidden', !show);
+    document.querySelectorAll(`.navlist a[data-id="${CSS.escape(e.id)}"]`).forEach(a=>a.parentElement.style.display = show?'':'none');
+    document.querySelectorAll(`tr[data-id="${CSS.escape(e.id)}"]`).forEach(t=>t.style.display = show?'':'none');
+  });
+});
+
+/* --- highlight current entry in the sidebar --- */
+const obs = new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const id = decodeURIComponent(en.target.id.slice(2));
+    document.querySelectorAll('.navlist a').forEach(a=>a.classList.toggle('on', a.dataset.id===id));
+  });
+},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</body>
+</html>
